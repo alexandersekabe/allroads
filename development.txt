@@ -1,0 +1,79 @@
+# AllRoads: Project Summary (as of 2 Nov 2026)
+
+AllRoads is a taxi, bus and bakkie ride network for South Africa. This summary covers the web app, the mobile app, the admin back-office and the API.
+
+## Structure
+| Part | Location | Stack |
+|---|---|---|
+| API | `services/api` | Node/Express 5, Postgres 18, JWT |
+| Web | `apps/web` | React + Vite (port 5173) |
+| Mobile | `apps/mobile` | Expo SDK 58, React Native 0.88 |
+| Admin | `apps/admin` | React + Vite (port 5174) |
+| Shared code | `packages/shared` | Auth client, constants, formatting |
+
+## What was built
+
+**1. Areas and town pickers**
+- Areas screen on mobile, matching the web one.
+- Tapping From or To lists towns from the areas table, with filtering as you type.
+- A day chip plus a 30-minute time chip picker replaces typing the time.
+- Fixed the blank web Areas page. The cause was undeclared `error` state in `PublishedTrips.jsx`.
+
+**2. Authentication (web and mobile)**
+- Register, login and logout, with a landing page after login.
+- Login is the first screen. The mobile tabs only appear after sign-in.
+- Short-lived access tokens refresh automatically, and an expired session sends you back to login.
+
+**3. Driver dashboard (web and mobile)**
+- Enrol with a vehicle and a monthly or yearly membership.
+- Publish trips, view My trips, cancel future trips.
+- Mark past trips completed with the passengers carried.
+- Fixed a timezone bug by moving departure times to `timestamptz` (migration 003).
+
+**4. Admin back-office**
+- Overview, drivers (with +30 days membership extension), users and trips.
+- Admin-only API under `/api/admin`.
+
+**5. Owner fleet and tax dashboard (web and mobile)**
+- Owners hold one or more vehicles, with an optional separate driver.
+- Income is price × passengers on completed AllRoads trips.
+- Expenses cover 12 categories, with a claimable/personal flag.
+- The summary runs per tax year (1 March to end February) and shows income, expenses, claimable total and taxable profit, plus a per-vehicle breakdown.
+- It flags expense categories you haven't logged yet, as a prompt to capture missed deductions.
+- The CSV export for an accountant downloads on web and opens the share sheet on mobile.
+- A "not tax advice" disclaimer appears on the page.
+- Database changes are in migration 004.
+
+**6. Mobile navigation**
+- Bottom tab bar with icons: Home, Taxi, Bus, Bakkie and Account.
+- Areas, Driver dashboard and Fleet & tax open from Home cards.
+
+**7. Consolidation**
+- Web and mobile now use one auth client in `packages/shared`.
+- A bug where several requests refreshing at once could log you out is fixed.
+
+## Testing status
+- **Browser-tested (web):** login, owner page, adding expenses, token refresh.
+- **API-tested:** owner routes, trip completion, income calculation and CSV.
+- **Mobile:** bundles cleanly but has not been run on a device.
+- **Not tested in the browser:** web CSV download button, the "Mark completed" button on the driver page.
+
+## Decisions
+- **Launch scope:** taxis only first, with Bus, Bakkie and Maxi taxi marked "Coming soon" and a "notify me" capture.
+- **Strategy:** lead with taxi owners and the tax record-keeping pitch, in one corridor with 10–20 owners and drivers.
+- **Tax wording:** record-keeping aid only, with no specific savings promised, since the tax rules are still rumoured.
+
+## Open items
+1. Mark Bus, Bakkie and Maxi taxi "Coming soon" with a notify-me button (web and mobile).
+2. Remove the test data: `test.rider@example.com` (admin, driver and owner), two expenses and one completed trip.
+3. Set `JWT_SECRET` in `services/api/.env` so logins survive API restarts.
+4. Add real payment for memberships.
+5. Move the apps to a root workspace so one install covers everything.
+6. Move the admin app's own API client onto the shared package.
+7. Bus, Bakkie and Maxi taxi screens are still placeholders.
+
+## Handy details
+- **Test login:** `test.rider@example.com` / `Passw0rd123`.
+- **Make an admin:** `npm run make-admin -- <email>` in `services/api`.
+- **Run migrations:** `npm run migrate` in `services/api`.
+- **Mobile restart:** `npx expo start -c` in `apps/mobile` after dependency changes.

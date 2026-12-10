@@ -1,0 +1,73 @@
+Ask User
+Completed with input: {
+  "message": "We’ve covered the main operating model. What would you like to do next?",
+  "requestedSchema": {
+    "properties": {
+      "next_step": {
+        "type": "string",
+        "title": "Next step",
+        "oneOf": [
+          {
+            "const": "plan",
+            "title": "Prepare a build plan for the web and mobile apps"
+          },
+          {
+            "const": "build",
+            "title": "Start building the first version"
+          },
+          {
+            "const": "discuss",
+            "title": "Continue discussing requirements"
+          }
+        ]
+      }
+    }
+  }
+}
+
+I’ll turn the decisions into a phased build plan, grounded in the existing apps and shared API.
+
+Read 
+Completed with input: {
+  "path": "C:\\dev\\Allroads\\services\\api\\db\\migrations\\001_countries_areas_auth.sql"
+}
+
+Read , lines 1 to 160
+Completed with input: {
+  "path": "C:\\dev\\Allroads\\services\\api\\server.js",
+  "view_range": [
+    1,
+    160
+  ]
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\dev\\Allroads\\packages\\shared\\src\\index.js"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\dev\\Allroads\\apps\\mobile\\package.json"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\dev\\Allroads\\apps\\admin\\README.md"
+}
+
+## Bakie Courier build plan
+
+1. **Foundation:** Create separately branded web and mobile apps. Reuse the existing `AllRoads API`, accounts, vehicles and areas, while keeping courier data and permissions separate.
+
+2. **Courier network:** Let new and existing drivers apply, choose routes and opt in. Bakie staff approve drivers and verify vehicle-owner consent where required.
+
+3. **Customer bookings:** Support door-to-door and drop-off/collection options at Bakie or partner locations. Calculate prices using distance, weight, dimensions, delivery option and urgency, including a lower rate for letters. Add online payment.
+
+4. **Staff dispatch:** Show route-matching drivers first. Staff can send requests to a selected group or all drivers, review responses and choose one driver.
+
+5. **Delivery and tracking:** Give the assigned driver jobs and status controls in the mobile app. Customers can see status updates; use mobile push notifications and support confirmation codes, signatures or photos as delivery proof.
+
+6. **Payments and launch:** Record the assigned driver’s percentage; test booking, payment, dispatch and delivery end to end. Review the driver agreement and legal requirements before launch.
+
+**Still to define:** pricing rates and distance calculation, payment provider, driver percentage and payout process, collection locations, and proof-of-delivery rules. We can build around these decisions without treating placeholder values as live prices.

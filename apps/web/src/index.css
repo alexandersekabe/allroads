@@ -1,0 +1,21 @@
+:root {
+  --bg: #f3f6fb;
+  --card: #fff;
+  --border: #dce5f1;
+  --text: #132945;
+  --muted: #60738b;
+  --primary: #1754a3;
+  --accent: #f59e0b;
+  --accent-dark: #b45309;
+  --success: #10b981;
+  --danger: #ef4444;
+
+  font: 16px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; }

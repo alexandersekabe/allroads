@@ -1,0 +1,20 @@
+**/node_modules/
+**/dist/
+**/.expo/
+
+.env
+**/.env
+**/.env.local
+**/.env.*.local
+
+coverage/
+*.log
+.DS_Store
+.vscode/
+.idea/
+
+# Local database volumes and exports
+.docker/
+allroads.sql
+*.dump
+*.backup
